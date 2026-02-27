@@ -1,0 +1,93 @@
+<div class="rounded-2xl border border-slate-800 bg-slate-900/30 p-8">
+  <h1 class="text-3xl font-semibold tracking-tight">Portal de Autenticação</h1>
+  <p class="mt-2 text-slate-300">
+    Projeto base com cadastro, login, alteração de senha e lembretes.
+  </p>
+
+  <% if logged_in? %>
+    <div class="mt-6 flex gap-3">
+      <a href="/account" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-900 font-medium hover:opacity-90">Minha conta</a>
+      <%= link_to "Novo lembrete", reminders_path, class: "px-4 py-2 rounded-xl border border-slate-700 hover:bg-slate-900" %>
+      <a href="/password" class="px-4 py-2 rounded-xl border border-slate-700 hover:bg-slate-900">Alterar senha</a>
+    </div>
+  <% else %>
+    <div class="mt-6 flex gap-3">
+      <a href="/signup" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-900 font-medium hover:opacity-90">Criar conta</a>
+      <a href="/login" class="px-4 py-2 rounded-xl border border-slate-700 hover:bg-slate-900">Entrar</a>
+    </div>
+  <% end %>
+</div>
+
+<% if logged_in? %>
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <!-- Próximos / Atrasados -->
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/30 p-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Agenda</h2>
+        <%= link_to "Ver todos", reminders_path, class: "text-sm text-slate-400 hover:underline" %>
+  </div>
+
+  <% if @overdue.present? %>
+    <div class="mt-4 rounded-xl border border-rose-900/60 bg-rose-950/20 p-4">
+      <div class="font-medium text-rose-200">❌ Atrasados</div>
+      <ul class="mt-3 space-y-2">
+        <% @overdue.each do |r| %>
+          <li class="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2">
+            <div>
+              <div class="font-medium"><%= r.title %></div>
+              <div class="text-xs text-slate-400"><%= r.due_at.strftime("%d/%m/%Y %H:%M") %></div>
+            </div>
+
+            <%= button_to "Concluir", complete_reminder_path(r), method: :patch, class: "px-3 py-2 rounded-lg bg-slate-100 text-slate-900 text-sm font-medium hover:opacity-90" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mt-4">
+    <% if @upcoming.blank? %>
+      <p class="text-sm text-slate-400">Nenhum lembrete pendente.</p>
+    <% else %>
+      <ul class="space-y-2">
+        <% @upcoming.each do |r| %>
+          <li class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2">
+            <div>
+              <div class="font-medium"><%= r.title %></div>
+              <div class="text-xs text-slate-400"><%= r.due_at.strftime("%d/%m/%Y %H:%M") %></div>
+            </div>
+
+            <div class="flex gap-2">
+              <%= button_to "Concluir", complete_reminder_path(r), method: :patch, class: "px-3 py-2 rounded-lg bg-slate-100 text-slate-900 text-sm font-medium hover:opacity-90" %>
+              <%= link_to "Editar", edit_reminder_path(r), class: "px-3 py-2 rounded-lg border border-slate-700 text-sm hover:bg-slate-900" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+      <% end %>
+  </div>
+</div>
+
+<!-- Concluídos -->
+<div class="rounded-2xl border border-slate-800 bg-slate-900/30 p-6">
+  <h2 class="text-xl font-semibold">Lembretes concluídos</h2>
+
+  <% if @done.blank? %>
+    <p class="mt-3 text-slate-400">Nenhum lembrete concluído.</p>
+  <% else %>
+    <ul class="mt-4 space-y-2">
+      <% @done.each do |r| %>
+        <li class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/30 px-4 py-3">
+          <div>
+            <div class="text-slate-200 line-through"><%= r.title %></div>
+            <div class="text-xs text-slate-500">Concluído em <%= l(r.completed_at, format: :short) %></div>
+          </div>
+          <%= link_to "Ver", edit_reminder_path(r), class: "text-sm text-slate-300 hover:text-slate-100" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
+</div>
+<% end %>
+

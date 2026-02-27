@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  title: MyString
+  due_at: 2026-02-13 12:05:48
+  notes: MyText
+  completed_at: 2026-02-13 12:05:48
+
+two:
+  user: two
+  title: MyString
+  due_at: 2026-02-13 12:05:48
+  notes: MyText
+  completed_at: 2026-02-13 12:05:48

@@ -1,0 +1,43 @@
+<div class="min-h-[70vh] flex items-center justify-center">
+  <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/30 p-8 shadow-lg">
+    <h2 class="text-2xl font-semibold tracking-tight">Criar conta</h2>
+    <p class="mt-1 text-sm text-slate-400">Crie seu acesso para entrar no portal.</p>
+
+    <%= form_with model: @user, url: "/signup", class: "mt-6 space-y-4" do |f| %>
+      <div>
+        <label class="text-sm text-slate-300">Nome</label>
+        <%= f.text_field :name,
+          autocomplete: "name",
+          class: "mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-800 px-3 py-2 outline-none focus:border-slate-500" %>
+
+      <div>
+        <label class="text-sm text-slate-300">Email</label>
+        <%= f.email_field :email,
+          autocomplete: "email",
+          class: "mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-800 px-3 py-2 outline-none focus:border-slate-500" %>
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-300">Senha</label>
+        <%= f.password_field :password,
+          autocomplete: "new-password",
+          class: "mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-800 px-3 py-2 outline-none focus:border-slate-500" %>
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-300">Confirmar senha</label>
+        <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          class: "mt-1 w-full rounded-xl bg-slate-950/60 border border-slate-800 px-3 py-2 outline-none focus:border-slate-500" %>
+      </div>
+
+      <%= f.submit "Criar conta",
+        class: "w-full rounded-xl bg-slate-100 text-slate-900 font-medium py-2 hover:opacity-90 transition" %>
+
+      <p class="text-sm text-slate-400">
+        Já tem conta?
+        <a class="text-slate-200 underline hover:opacity-80" href="/login">Entrar</a>
+      </p>
+    <% end %>
+  </div>
+</div>
